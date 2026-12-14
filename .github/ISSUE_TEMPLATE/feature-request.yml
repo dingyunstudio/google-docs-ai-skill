@@ -1,0 +1,64 @@
+name: "功能建議 / Feature request"
+description: "建議新的操作方法、導航或教學。 / Suggest a workflow, navigation improvement, or tutorial."
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        GitHub Issues 為公開內容。請勿提供私人文件連結、試算表 ID、帳號資訊、API Key、客戶資料或其他敏感資訊。請使用去識別化的文字、資料或截圖描述問題。
+
+        GitHub Issues are public. Do not share private document links, spreadsheet IDs, account information, API keys, client data, or other sensitive information. Use de-identified text, data, or screenshots to describe the issue.
+
+  - type: markdown
+    attributes:
+      value: |
+        功能建議將作為後續改善的參考，是否實作及何時安排將另行評估。
+
+        Suggestions inform future improvements. Whether and when to implement them will be considered separately.
+
+  - type: textarea
+    id: work-problem
+    attributes:
+      label: "想解決的工作問題 / Problem to solve"
+      description: "說明你希望改善哪一項日常工作。 / Describe the task you want to improve."
+    validations:
+      required: true
+
+  - type: textarea
+    id: current-approach
+    attributes:
+      label: "目前的做法或困難 / Current approach or difficulty"
+      description: "說明你目前怎麼處理，或遇到什麼困難。 / Describe how you handle it today or what makes it difficult."
+    validations:
+      required: true
+
+  - type: textarea
+    id: desired-help
+    attributes:
+      label: "希望 Skill 如何協助 / How the skill could help"
+      description: "描述希望得到的協助或結果即可。 / Describe the help or outcome you would like."
+    validations:
+      required: true
+
+  - type: textarea
+    id: example
+    attributes:
+      label: "使用情境或範例 / Use case or example"
+      description: "可附去識別化的文字、資料或截圖。 / You can include de-identified text, data, or screenshots."
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-suggestions
+    attributes:
+      label: "其他補充建議 / Additional suggestions"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy-confirmation
+    attributes:
+      label: "隱私確認 / Privacy confirmation"
+      options:
+        - label: "我確認這則 Issue 未包含私人或敏感資料。 / I confirm this issue contains no private or sensitive information."
+          required: true

@@ -1,0 +1,64 @@
+name: "使用問題 / Usage question"
+description: "詢問如何取得、載入或使用 Skill。 / Ask how to get, load, or use the skill."
+title: "[Question] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        GitHub Issues 為公開內容。請勿提供私人文件連結、試算表 ID、帳號資訊、API Key、客戶資料或其他敏感資訊。請使用去識別化的文字、資料或截圖描述問題。
+
+        GitHub Issues are public. Do not share private document links, spreadsheet IDs, account information, API keys, client data, or other sensitive information. Use de-identified text, data, or screenshots to describe the issue.
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: "使用環境 / AI environment"
+      description: "選擇你正在使用或打算使用的 AI。 / Select the AI you use or plan to use."
+      options:
+        - "ChatGPT"
+        - "Codex"
+        - "Claude"
+        - "其他 / Other"
+        - "不確定 / Not sure"
+    validations:
+      required: true
+
+  - type: textarea
+    id: goal-or-question
+    attributes:
+      label: "想完成的工作或問題 / Goal or question"
+      description: "簡述你想做什麼，或想了解哪個使用步驟。 / Describe your goal or the step you want to understand."
+    validations:
+      required: true
+
+  - type: textarea
+    id: attempts
+    attributes:
+      label: "已嘗試的方法 / What you tried"
+      description: "如果有試過任何步驟，可簡述做法和結果。 / If you tried anything, briefly describe what you did and what happened."
+    validations:
+      required: false
+
+  - type: textarea
+    id: blocked-at
+    attributes:
+      label: "不清楚或卡住的地方 / Where you got stuck"
+      description: "可說明取得、載入或操作時，哪一步讓你不確定。 / Tell us which step was unclear while getting, loading, or using the skill."
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "其他補充資料 / Additional context"
+      description: "可附去識別化的文字、資料或截圖。 / You can include de-identified text, data, or screenshots."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy-confirmation
+    attributes:
+      label: "隱私確認 / Privacy confirmation"
+      options:
+        - label: "我確認這則 Issue 未包含私人或敏感資料。 / I confirm this issue contains no private or sensitive information."
+          required: true
