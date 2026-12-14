@@ -1,0 +1,113 @@
+name: "操作錯誤回報 / Bug report"
+description: "回報操作失敗、異常結果或找不到操作方法。 / Report a failed operation, unexpected result, or missing guidance."
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        GitHub Issues 為公開內容。請勿提供私人文件連結、試算表 ID、帳號資訊、API Key、客戶資料或其他敏感資訊。請使用去識別化的文字、資料或截圖描述問題。
+
+        GitHub Issues are public. Do not share private document links, spreadsheet IDs, account information, API keys, client data, or other sensitive information. Use de-identified text, data, or screenshots to describe the issue.
+
+  - type: input
+    id: skill-version
+    attributes:
+      label: "Skill 版本或 GitHub commit / Skill version or GitHub commit"
+      description: "知道版本號或 commit 時再填寫。 / Enter the version or commit if you know it."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: "使用環境 / AI environment"
+      description: "選擇你正在使用或打算使用的 AI。 / Select the AI you use or plan to use."
+      options:
+        - "ChatGPT"
+        - "Codex"
+        - "Claude"
+        - "其他 / Other"
+        - "不確定 / Not sure"
+    validations:
+      required: true
+
+  - type: input
+    id: connection-tool
+    attributes:
+      label: "使用的連接工具 / Connection tool used"
+      description: "知道用哪個工具連接 Google Docs 時，可填工具名稱。 / If you know which tool connected to Google Docs, enter its name."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: operation
+    attributes:
+      label: "操作類型 / Operation type"
+      description: "選擇最接近問題的一項。 / Select the closest match."
+      options:
+        - "文件讀取與定位 / Reading a document and finding content"
+        - "指定文字或段落修改 / Editing specific text or paragraphs"
+        - "全文換字或替換 / Find and replace across a document"
+        - "排版與文字樣式 / Layout and text styling"
+        - "表格、連結與文件結構 / Tables, links, and document structure"
+        - "備份、回讀及復原 / Backup, verification, and recovery"
+        - "AI 找不到既有操作方法 / AI could not find an existing method"
+        - "其他 / Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: task-goal
+    attributes:
+      label: "原本想完成的工作 / Task goal"
+      description: "簡述當時交給 AI 的工作。 / Briefly describe the task you gave the AI."
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual-result
+    attributes:
+      label: "實際結果 / Actual result"
+      description: "描述你實際看到的結果。 / Describe what you observed."
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-result
+    attributes:
+      label: "預期結果 / Expected result"
+      description: "描述你原本預期看到什麼。 / Describe what you expected to see."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "重現步驟或操作指令 / Steps to reproduce or prompt"
+      description: "可列出步驟，或貼上去識別化的指令。 / List the steps or paste a de-identified prompt."
+    validations:
+      required: false
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "錯誤訊息、AI 回報或截圖 / Error message, AI response, or screenshot"
+      description: "可附去識別化的文字、資料或截圖。 / You can include de-identified text, data, or screenshots."
+    validations:
+      required: false
+
+  - type: textarea
+    id: recovery-status
+    attributes:
+      label: "備份與操作狀態 / Backup and operation status"
+      description: "如適用，說明是否已備份、是否發生非預期修改，以及是否已停止操作。 / If relevant, say whether you made a backup, saw unexpected changes, or stopped the operation."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy-confirmation
+    attributes:
+      label: "隱私確認 / Privacy confirmation"
+      options:
+        - label: "我確認這則 Issue 未包含私人或敏感資料。 / I confirm this issue contains no private or sensitive information."
+          required: true
