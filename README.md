@@ -1,141 +1,130 @@
 # Google Docs AI Editing Skill
 
-[繁體中文](README.md) | [English](README.en.md)
+[English](README.md) | [繁體中文](README.zh-TW.md)
 
-[![請我喝杯咖啡](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/dingyunstudio)
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/dingyunstudio)
 
-**這是一套輔助 AI 操作 Google Docs 的 Skill**，由定沄整合設計工作室依實際應用的方法整理，供 AI 讀取並依循。
+**A practical way for AI to work with Google Docs: read the rules, back up first, then edit precisely and verify.**
 
-這套 Google Docs editing workflow 可在具備相應工具的 ChatGPT Chat 環境中使用。
+Created by 定沄整合設計工作室 (DingYun Studio), this Skill brings together document editing methods, troubleshooting experience and verification practices developed through actual use. It supports precise text changes, document formatting, native tables, controlled whole-document revisions and recovery.
 
-協助 AI 安全修改 Google Docs：先確認目前文件，再逐單元寫入、立即回讀、驗證文字與結構，最後留下可查證的結果。  
-透過這套流程協助，減少 AI 直接操作 Google Docs 時發生逾時或錯誤寫入的風險。
+> Version: 0.1.0 | Includes SKILL.md, eight operating chapters, two operational references and two templates.
 
-**Skill 提供操作方法與檢查準則，本身不直接連接或修改文件，也不是自動排版、格式優化工具或文件精靈。** 實際讀寫由 AI 使用連接工具執行；使用者確認需求與修改範圍，AI 依核准內容操作，並回讀、驗證及報告結果。
+**Quick links:** [Key features](#features) · [Quick start](#usage) · [What you can do](#capabilities) · [Workflow](#workflow) · [Operating documents](#chapters) · [License and commercial use](#license)
 
-本 Skill 不保證 AI 永不出錯或每次都能完成指定結果；實際成果以當次操作與驗證為準。
+<a id="features"></a>
 
-> **版本：0.1.0。**
->
-> 目前包含 Skill、八章操作規則與兩份模板。本套件已公開，並已進行部分原生操作實測與獨立核查。
+## Key features
 
-**快速導覽：** [功能情境](#capabilities) · [使用方式](#usage) · [操作章節](#chapters) · [授權商用](#license)
-
-<a id="capabilities"></a>
-
-## 可以怎麼幫你修改 Google Docs？
-
-以下是 AI 可依本 Skill 協助處理的需求範例，不是 Skill 本身內建的自動化功能。在 Chat 裡直接說你想改什麼，AI 會先讀文件、和你確認做法，再修改並檢查結果。
-
-### 常見修改需求
-
-| 你想做什麼 | 你可以怎麼說 | AI 會怎麼處理 |
-|---|---|---|
-| **只改指定句子或段落** | 「把第二段最後一句改成我們剛剛定案的版本，其他不要動。」 | 只改指定位置，改完確認文字、標點及前後內容。 |
-| **只改重複文字的其中一處** | 「這句出現兩次，只改後面那句，前面不要動。」 | 找到後面那一處修改，保留前面的句子與其他內容。 |
-| **接著修改剛更新的文件** | 「我剛剛有更新，你重新看一下，再接著改。」 | 先讀最新內容，再確認修改位置，避免照著舊稿改錯地方。 |
-| **整篇統一換字** | 「把這份文件的『草稿』全部換成『定稿』，其他不要動。」 | 找出所有出現位置，換好後檢查有沒有漏改或誤改，保留格式與連結網址。 |
-| **整篇整理內容或排版** | 「這篇全部重新排版，文字不要改，原本連結也要留著。」 | 先整理排版草稿，你確認後更新原文件；保留原文字、連結與表格，並檢查版面。 |
-| **建立新文件作為正式版本** | 「把這份企劃書整理好，做成新文件，之後我們就用新版。」 | 準備內容與排版，確認後建立新文件，交代正式版本及新的文件連結。 |
-| **用整份新稿替換原文件** | 「這份新稿定案了，幫我換掉原本內容，但原連結要保留。」 | 先確認能保留原連結的替換方式與範圍，你確認後處理，再檢查全文、格式與連結。 |
-
-動手前先備份，改完再檢查。以上操作方式沿用定沄整合設計工作室實際應用的方法。
-
-### 適用工作
-
-| 你可以怎麼說 | AI 會怎麼處理 | 最後拿到什麼 |
-|---|---|---|
-| 「幫我把這份企劃書整理好，做成一份新的 Google 文件。」 | 先準備整份內容與排版，你確認後建立新文件，再檢查線上結果。 | 新的 Google 文件連結，以及整理好的內容與版面。 |
-| 「把後面那句『本週內容待確認』改成『本週內容已確認』，其他不要動。」 | 找到你指定的那一句，只改這處；改完立即檢查，確認前後內容保留。 | 原文件中的指定句已修改，其他內容維持原樣。 |
-| 「這篇全部幫我重新排版，文字不要改，原本的連結也要留著。」 | 先整理排版草稿，你確認後分段更新原文件；每改一處就檢查，最後核對全文、連結與表格。 | 同一個文件連結，搭配重新整理的版面。 |
-| 「剛剛改完，下一段不見了，幫我查一下怎麼救回來。」 | 找出受影響的內容，對照原稿或備份提出復原方案，等你確認後再處理。 | 哪些內容受影響、可以怎麼復原，以及確認後的實際處理結果。 |
-
-文件要保留原連結、另建新檔，或更換正式版本，都依你確認的方案處理；分享設定也一樣。
+- **Read the rules first:** obtain SKILL.md, the applicable chapters and concrete operating methods before starting; do not act from memory or guess at indices or tool capabilities.
+- **Pre-edit backup:** create and verify the backup required by §04.2 before writing. Each Work Package requires a verified backup before its first edit to each formal document; new high-risk tasks, a changed baseline and recovery have their own requirements.
+- **Precise edits:** identify the document, tab, exact target and protected boundaries; use fresh indices and revisions as required, while preserving surrounding text, formatting, links and tables.
+- **Immediate readback:** verify actual text, structure and neighboring content after every Write Unit at the applicable verification depth; do not treat tool success as acceptance.
+- **Document formatting and layout:** use established native formatting and table methods; where a local DOCX or rendered preview is appropriate, distinguish its visual checks from verification of the online Google Doc.
+- **Structured troubleshooting:** inspect current state after a mismatch, missing paragraph or interrupted response; use an eligible bounded correction or stop and propose recovery, rather than blindly replaying a write.
 
 <a id="usage"></a>
 
-## 使用方式
+## Quick start
 
-### 產品需求（ChatGPT Chat）
+### First use
 
-- **ChatGPT Plus**：本專案的 ChatGPT Chat 使用基準；實際可用功能仍依帳號與連接工具而定。
-- **Google Drive／Docs 連接工具與文件編輯權限**：實際讀取、修改及回讀文件所需。
-- **GitHub 連接工具與 repository 讀取權限**：從 GitHub 載入本 Skill 時需要；私人 repository 須另外確認連接帳號有權限。
-
-### 第一次載入
-
-使用者可以從 GitHub 讀取本套件，或在支援本機 Skill 的環境提供本資料夾，請 AI 先讀 [SKILL.md](SKILL.md)。
+Provide this repository or the complete Skill folder to an AI that can read it, then supply your document link and request. For example, in an environment with GitHub and Google Drive connections:
 
 ```text
-@GitHub 請讀 dingyunstudio/google-docs-ai-skill
-用這個幫我改這篇 doc：[連結]
-你先讀裡面的內容，我想把文章的視覺排版整理得更好看、更好讀。
+@github Use dingyunstudio/google-docs-ai-skill.
+Read SKILL.md, the overview, and the applicable chapters and operational references in full first, then follow their rules.
+@google drive Here is my Google document: [document link]
+Read it and propose a clearer layout. Keep the wording unchanged. Do not edit yet.
 ```
 
-### 同一對話繼續使用 DYS
+### Continue using DYS in the same conversation
 
-同一對話完成首次載入後，可以用「DYS」指稱這套 Skill，例如：
+After loading the Skill, refer to it as “DYS” in the same conversation without repeating the entire instruction.
 
 ```text
-用 DYS 處理這份文件：[連結]
-內文不要改，只整理排版。
+Use DYS for this document: [document link]
+Change only the later occurrence of this sentence. Leave everything else alone.
 ```
 
-後續可以直接補充「這句只改後面那一處」或「把草稿全部換成定稿」，AI 會承接已確認的文件與限制。若換了文件、分頁或修改範圍，仍會重新確認目標；新對話也需讓 AI 取得這套 Skill，不能只依賴上一段對話已載入的狀態。
+Carry forward the confirmed constraints. Identify a new document, tab or scope afresh and perform Current State Verification for each new Write Task. A new conversation must obtain the Skill and current state again. When using both Docs and Sheets methods, select by document URL and actual task, not the DYS brand name alone.
 
-### AI 會怎麼處理你的需求
+<a id="capabilities"></a>
 
-1. **使用者提供文件連結與想做的事**；已說過的限制直接承接。
-2. **AI 依 Skill 讀取適用章節與目前文件**，查明文件身分、分頁、結構與修改邊界，整理[任務契約](templates/task-contract.md)。這是 AI 的工作紀錄，不要求使用者填表或提供 tab ID、revision、index、L／V 等技術資料。能由工具查明的資料由 AI 取得；真正影響目標、範圍或取捨的歧義才請使用者確認。
-3. **AI 先提出具體、白話的修改與驗證計畫**，承接使用者對該方案的明確核准，再依原 SOP 規則操作。若只要求視覺排版，先以保留原文字、調整呈現的方向提出方案；不要自行擴成內容改寫。
-4. **每個 Write Unit 後立即回讀、驗證**，最後依[證據報告](templates/verification-report.md)交代實際改動、保護範圍、證據與未驗證項目。口語入口不省略原 SOP 的必要報告、核准與停止條件。
+## What you can do
 
-### 使用環境與本機安裝
+| Request | What you can say | How the Skill guides the AI |
+|---|---|---|
+| Read-only discovery | “Read this document and propose a better layout. Do not edit yet.” | Identify content, structure, available tools and constraints; keep planning read-only. |
+| Precise text updates | “Change the last sentence of the second paragraph. Leave everything else alone.” | Identify the exact target and verify its text and neighboring content. |
+| Repeated text or whole-document replacement | “Change only the second occurrence,” or “Replace every ‘Draft’ with ‘Final’.” | Distinguish unique and repeated targets, choose bounded replacements, and verify coverage, formatting and link URLs. |
+| Continue after your own edits | “I just updated the document. Read it again before continuing.” | Re-establish current content, revision and indices rather than using an old draft. |
+| Headings and layout | “Improve the layout, but keep the wording, links and tables.” | Plan the visual changes, protect content and structure, and check the actual result; use render or visual QA where needed. |
+| Native tables | “Insert a small table at this location and enter the approved text.” | Establish a safe insertion point, create the table, re-read the actual cell indices, then perform and verify approved writes. |
+| New document or approved replacement | “Create a new version for review,” or “Replace the original with this approved draft while keeping its link.” | Compare eligible routes and confirm document identity, link, content and replacement scope before proceeding; formal adoption is a separate authorized decision. |
+| Troubleshooting and recovery | “A paragraph disappeared after the last edit. Investigate first.” | Stop further writes, compare current content with the trusted baseline, then propose recovery subject to its separate approval gates. |
 
-實際修改仍需要環境具備相應 Google Docs 原生工具；讀得到 GitHub，不代表能寫入 Docs 或具備本機文件製作與視覺檢查能力。
+These are operating methods provided by the Skill. Actual execution depends on current tools, permissions, authorization and verification capability. Keeping the original link, creating another file, formal adoption and sharing changes follow the approved plan.
 
-只有純文字讀取能力時，可以研究內容或提出建議；需要段落、Heading、樣式、List、Table 或 Link 驗證時，必須取得相應結構資料。缺少寫入或視覺檢查能力時，明確說明目前能交付的範圍，不宣稱已修改或已通過版面驗收。
+<a id="workflow"></a>
 
-本機 Skill 的安裝方式依各 AI 工具支援而定；整個資料夾需保留 references、templates、LICENSE 與 LICENSES，讓相對路徑及授權可用。
+## How the AI handles your request
+
+1. **Read the methods:** obtain [SKILL.md](SKILL.md), [the overview](references/00-overview.md), and all applicable rules and operational references before proceeding. Required text must be read in full, not inferred from filenames or summaries.
+2. **Confirm target and authorization:** use current tools to identify the document, tab, revision, indices, structure, scope, risk and required verification. Present a concrete plan in plain language and obtain explicit approval. Read-only and planning tasks do not write. The [task contract](templates/task-contract.md) is an AI work record, not a mandatory user form; obtain technical details with tools rather than asking the user to fill them in.
+3. **Verify the current state and back up first:** follow §04.1 → §04.2 → §04.3 in [preparation and trust baseline](references/02-preparation-and-trust-baseline.md). Create and verify the required pre-edit Backup Copy in the specified, verified Google Drive backup folder. Report the actual backup ID or link, location and verification before writing. If a required backup or other prerequisite cannot be verified, do not write. A local export or version history is not a substitute for the required long-term backup.
+4. **Edit precisely and read back:** select the approved route and risk-appropriate Write Units. Use current indices and the latest revision where required. Immediately check actual results and protected boundaries after each Unit, including full structural integrity and visual checks where applicable; use only the permitted correction or stop rule if an anomaly appears.
+5. **Report outcomes:** use the [verification report](templates/verification-report.md) to state actual changes, backup, revision, protected scope, readback evidence, verified and unverified items, and the final result or stopping point. No claim of completion without the required evidence.
+
+<a id="verification"></a>
+
+**Acceptance is based on the current task's result.** The AI applies established operating methods, checks tool support and authorization, and verifies the actual document after each applicable change.
+
+## Environment
+
+- An AI environment that can read the complete Skill and applicable chapters. The workflow was developed for ChatGPT Chat; actual capabilities depend on the available tools and permissions, not merely a subscription label.
+- Tools and permissions for the necessary native Google Drive/Docs reads, edits, backups and readback.
+- Structural evidence for headings, lists, tables, links, styles, tabs and revisions; appropriate local document tools and rendered or visual evidence for layout-sensitive work.
+
+The package includes no connector, editing program, automatic layout engine or document wizard and does not guarantee error-free AI behavior. Plain-text access supports understanding and planning, not native write or structural verification capability. GitHub loading requires repository read access; local installation depends on the AI tool. Keep SKILL.md, references, templates, LICENSE, LICENSES and COMMERCIAL.md together.
 
 <a id="chapters"></a>
 
-## 章節與來源原則
+## Operating documents
 
-### 操作章節
+Start with [SKILL.md](SKILL.md) and the overview, then follow the applicable reading paths, including the mandatory Write rules. Operational references provide concrete requests, readback, troubleshooting and tested operating patterns; they are not independent authorization.
 
-| 檔案 | 正文節號／用途 |
+| File | Original section numbers / purpose |
 |---|---|
-| [00 總覽](references/00-overview.md) | 流程、規則索引與依需求導航 |
-| [01 治理與任務控制](references/01-governance-and-task-control.md) | §00–03：身分、授權、Current evidence、強制報告 |
-| [02 準備與信任基準](references/02-preparation-and-trust-baseline.md) | §04–06：CSV、Backup、Revision、風險與驗證深度 |
-| [03 邊界與結構規劃](references/03-boundary-and-structural-planning.md) | §07：Boundary、Structural Unit、兩種修正模型 |
-| [04 執行與驗證](references/04-execution-and-verification.md) | §08：逐 Unit、Readback、Integrity、Evidence |
-| [05 停止與防護](references/05-stop-escalation-and-guards.md) | §09–10：Stop、Recovery Source、Connector Guards |
-| [06 操作模式與清單](references/06-operating-modes-and-checklists.md) | §12–14：A／B／C、失敗模式與 Checklist |
-| [07 維護與工作責任](references/07-maintenance-and-cross-sop.md) | §15–16：Rule Reuse、唯讀 Review、輸入責任 |
+| [00 Overview](references/00-overview.md) | Workflow, rule index, and navigation by need |
+| [01 Governance and task control](references/01-governance-and-task-control.md) | §00–03: identity, authorization, current evidence, required reports |
+| [02 Preparation and trust baseline](references/02-preparation-and-trust-baseline.md) | §04–06: CSV, backup, revision, risk, and verification depth |
+| [03 Boundary and structural planning](references/03-boundary-and-structural-planning.md) | §07: boundaries, structural units, and the two correction models |
+| [04 Execution and verification](references/04-execution-and-verification.md) | §08: per-unit writes, readback, integrity, evidence |
+| [05 Stop and safeguards](references/05-stop-escalation-and-guards.md) | §09–10: stopping, recovery sources, connector guards |
+| [06 Modes and checklists](references/06-operating-modes-and-checklists.md) | §12–14: Modes A/B/C, failure patterns, checklists |
+| [07 Maintenance and responsibilities](references/07-maintenance-and-cross-sop.md) | §15–16: rule reuse, read-only review, input responsibilities |
+| [08 Native editing](references/08-operational-native-editing.md) | Precise targeting, per-occurrence replacement, native structure and recovery |
+| [09 Formatting and tables](references/09-operational-format-and-table.md) | Native table/cell creation, paragraph and font styles, local pagination, render QA and resumption |
 
-### 原方法與公開版的關係
+Operating chapters and templates are written in Traditional Chinese; the English README is a user introduction. Package chapter numbers and original section and rule IDs serve different purposes. L0–L5, V1–V5, boundary checks, exceptions, Stop/Recovery and §09.3 routing remain applicable. The task contract and evidence report replace private cross-manual inputs; no private handbook is required. This public edition preserves the practical methods developed through use by DingYun Studio.
 
-檔名前綴是封裝章序，與正文沿用的節號不同。正文原 Rule ID、L0–L5／V1–V5、適用條件、例外與 Stop／Recovery 邊界保留。公開適配移除私人識別及歷史紀錄，將私人跨冊位置改成任務契約與證據輸入；已知的 Recovery Escalation 索引改指向 §09.3。
-
-這份公開版衍生自定沄整合設計工作室 SOP01，並非新的操作方法。
 <a id="license"></a>
 
-## 授權與商用
+## License and commercial use
 
-### 非商用使用
+### Noncommercial use
 
-© 2026 定沄整合設計工作室。文字文件與模板採 [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt)。逐檔範圍見 [LICENSE](LICENSE)。
+© 2026 定沄整合設計工作室. Documentation and prose templates are licensed under [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt). See [LICENSE](LICENSE) for file coverage.
 
-### 商用授權與聯絡
+### Commercial permission and contact
 
-本專案定位為原始碼公開／非商用免費，非 OSI 定義的開源授權。需要商用許可請見 [COMMERCIAL.md](COMMERCIAL.md)，聯絡 [dingyun.studio@gmail.com](mailto:dingyun.studio@gmail.com)。
+This project is source-available and free for noncommercial use under its license; it is not licensed as OSI-defined open source. For commercial permission, see [COMMERCIAL.md](COMMERCIAL.md) and contact [dingyun.studio@gmail.com](mailto:dingyun.studio@gmail.com).
 
-目前歡迎提出問題與改進建議。合入第三方實質內容前，需先釐清其授權及商用再授權安排。
+Questions and improvement suggestions are welcome. Licensing and commercial sublicensing arrangements must be clarified before incorporating substantive third-party contributions.
 
-## ☕ 贊助支持
+## ☕ Support this project
 
-如果這套 Skill 對你有幫助，歡迎[請我喝杯咖啡](https://ko-fi.com/dingyunstudio)，支持後續維護。
+If this Skill helps you, consider [buying me a coffee](https://ko-fi.com/dingyunstudio) to support ongoing maintenance.
 
-贊助為自願支持，不包含商用授權；商用需求請見 [COMMERCIAL.md](COMMERCIAL.md)，另外聯絡工作室。
+Support is voluntary and does not include commercial permission. For commercial use, see [COMMERCIAL.md](COMMERCIAL.md) and contact the studio separately.
