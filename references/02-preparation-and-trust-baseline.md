@@ -22,14 +22,13 @@
 
 **04.2｜Pre-Write Backup Gate【ED-BACKUP-01】**
 
-**04.3｜Revision Write Control**  
-正式 L4／L5 Write 若 Connector 支援 requiredRevisionId，必須使用最新回讀取得的 revision ID。若 requiredRevisionId 不再匹配，Write 必須失敗並重新執行 CSV、Boundary 定位與 Risk／Verification 判定；不得自動 merge 或沿用舊 index。
-
 Backup 適用基準：L0／L1 可依 Task 判定；L2 涉及正式關鍵文字時需要；L3 原則上需要；L4、L5 與任何 Recovery Write 強制建立並驗證 Backup。
 
-每個 Work Package 第一次修改某份正式文件前，必須建立並驗證修改前 Backup Copy。新的高風險 Task、基準已改變或前一備份不再代表目前文件時，必須重新備份。
+每個 Work Package 第一次修改某份正式文件前，必須建立並驗證修改前 Backup Copy。此要求與風險判定累加，L0／L1 的 Task 判定不得免除首次正式文件備份。新的高風險 Task、基準已改變或前一備份不再代表目前文件時，必須重新備份。
 
 • 正式／最終保留的 Backup Copy 必須存放於 使用者指定且已驗證的 Google Drive 備份資料夾；本機或工作區備份只能作暫存，不得作唯一長期來源。
+
+• 歷史工作方式使用指定的 `old`／`backup(old)` 資料夾。名稱只是定位慣例；Docs 應依本任務指定且實際驗證的雲端備份位置，不自行創建或猜測其他位置。
 
 • 工作區匯出檔只能作第二層臨時備份，不得作唯一長期來源。
 
@@ -40,6 +39,9 @@ Backup 適用基準：L0／L1 可依 Task 判定；L2 涉及正式關鍵文字�
 • 備份失敗、權限不足、無法驗證或資料夾不存在時，Current Execution Status＝BLOCKED，禁止 Write。
 
 • Google Docs Version History 是輔助，不取代明確 Backup Copy。
+
+**04.3｜Revision Write Control**  
+正式 L4／L5 Write 若 Connector 支援 requiredRevisionId，必須使用最新回讀取得的 revision ID。若 requiredRevisionId 不再匹配，Write 必須失敗並重新執行 CSV、Boundary 定位與 Risk／Verification 判定；不得自動 merge 或沿用舊 index。
 
 **05｜Write Risk Classification【ED-RISK-01】**
 

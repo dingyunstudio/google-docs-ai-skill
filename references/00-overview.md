@@ -1,9 +1,11 @@
 > 定沄整合設計工作室｜SOP01 公開衍生稿 0.1.0。
 > [Skill 入口](../SKILL.md) · [章節總覽](../README.md#chapters) · [任務契約](../templates/task-contract.md) · [授權](../LICENSE)
 
+> 找定位、格式、Request 或讀回的具體方法，從 [問題分流](../SKILL.md#operational-navigation) 進入。
+
 # Google Docs AI Editing SOP｜公開衍生版
 
-公開版 0.1.0｜衍生自定沄整合設計工作室 SOP01；本次公開封裝尚待獨立審查與完整實測。
+公開版 0.1.0｜衍生自定沄整合設計工作室 SOP01。保存實際操作累積的方法、失敗與修正；先查適用規則及方法，再依當次工具、授權、範圍與讀回決定可行性。
 
 *先驗證，再修改；先確認，再相信。*
 
@@ -47,7 +49,7 @@ Environment → CSV → Backup → Risk Classification → Verification Plan →
 
 以下依賴鏈表示執行前提；箭頭不代表自動授權。必要輸入缺失、過時或未獲核准時，停在前一個可驗證節點。
 
-私人框架的跨冊位置已適配為本套件的[任務契約](../templates/task-contract.md)與[證據報告](../templates/verification-report.md)。任務發布、授權與外部紀錄仍由使用者／任務負責人持有；本 Skill 只處理 Google Docs 修改 mechanics。
+本獨立套件以[任務契約](../templates/task-contract.md)與[證據報告](../templates/verification-report.md)承接任務輸入及可驗證停點，不依賴其他私人治理文件。AI 依問題主動查[原生操作](08-operational-native-editing.md)與[表格、格式及排版實例](09-operational-format-and-table.md)，自行取得可查證的技術參數。任務發布、授權與外部紀錄仍由使用者／任務負責人持有；本 Skill 只處理 Google Docs 修改 mechanics。
 
 | 情境 | 必要依賴 |
 |---|---|

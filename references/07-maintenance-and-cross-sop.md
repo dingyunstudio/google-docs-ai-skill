@@ -38,7 +38,7 @@ Rule Reuse Check 固定結果：NEW\_RULE、CLARIFICATION、CONSOLIDATION、DUPL
 
 ### 16.1.1｜Exact Related Reading Baseline
 
-本套件不要求私人手冊、中央 Ledger 或特定資料夾。必要 Current baseline、任務身分、授權、Recovery 及外部依賴由使用者／任務負責人提供可查證輸入；本 Skill 不擴張其責任。
+本套件不要求其他私人手冊、中央 Ledger 或特定資料夾。任務目的、授權及外部依賴由使用者／任務負責人確認；AI 在有權範圍內自行查 Current baseline、文件身分、索引與 Recovery 證據，必要的操作方法查[原生編輯](08-operational-native-editing.md)與[表格、格式及排版](09-operational-format-and-table.md)。無法取得必要證據時依 STOP，不要求使用者代填技術資料；本 Skill 不擴張外部工作的責任。
 
 | 主題 | 公開入口 | 輸入／責任 |
 |---|---|---|
@@ -113,4 +113,4 @@ Verification Review 完成後停止，等待 Planning AI／使用者決定後續
 
 **Case Study Boundary｜事故案例只作證據**
 
-事故 Timeline、Root Cause、Detection Gap 與 Recovery Source 保存於 Postmortem／Finding／Evidence；正文規則使用可泛化模型，不以歷史事故任務名稱作永久流程條款。新 Task 不得因舊案例存在，就沿用其 Revision、Source Priority 或 Stop Point。私人歷史任務的驗證清單不屬於本公開套件的現行待辦。
+事故 Timeline、Root Cause、Detection Gap 與 Recovery Source 保存於 Postmortem／Finding／Evidence；正文規則使用可泛化模型，不以歷史事故任務名稱作永久流程條款。新 Task 不得因舊案例存在，就沿用其 Revision、Source Priority 或 Stop Point。新任務依實際目標與驗收條件建立所需清單。

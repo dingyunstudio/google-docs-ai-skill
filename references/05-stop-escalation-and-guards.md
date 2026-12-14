@@ -60,6 +60,8 @@ Recovery 的來源矩陣依本章 §09.2；[任務契約](../templates/task-cont
 
 ## 10｜Google Docs Connector Guard Catalog
 
+若只有第一筆命中／純文字回傳、實際樣式不符或 Connector 無法讀回，先依 [原生編輯操作參考](08-operational-native-editing.md) 核對可取得的資料和 Request。已符合 §09 停止條件時依原停點保存證據。
+
 ### 10.0｜Google Docs Structure Model
 Google Docs Write 應以文件結構而非純文字索引理解。Structural Unit 包含 Paragraph、Heading、List Item、Table、Section、Catalog、Guard、Bookmark／Link、Revision Boundary。
 
@@ -115,7 +117,7 @@ Google Docs Write 應以文件結構而非純文字索引理解。Structural Uni
 ### GD-09｜Write 後回讀中斷復原
 問題現象／風險：Write 已送出，但回讀完成前 Connector、權限或環境中斷。
 
-正確處理：不得宣告完成或重送。記錄 request／Target／Revision，標記 WRITTEN\_UNVERIFIED；工具恢復後先重新回讀目前文件，確認 Write 是否存在、唯一且完整，再決定驗證、Minimal Repair 或 Recovery。
+正確處理：不得宣告完成或重送。記錄 request／Target／Revision；只有有證據顯示 Write 已送出時才標記 WRITTEN\_UNVERIFIED。缺 After 本身不能證明已送出或未送出；送出狀態未知時如實記錄；工具恢復後先重新回讀目前文件，確認 Write 是否存在、唯一且完整，再決定驗證、Minimal Repair 或 Recovery。
 
 ### GD-10｜Named Style 不等於實際正文格式
 問題現象／風險：NORMAL\_TEXT 或 Named Style 可能與文件內實際正文外觀不同。
