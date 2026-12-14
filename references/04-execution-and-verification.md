@@ -36,7 +36,7 @@
 | L1 | 目標文字＋前後一句 |
 | L2 | 完整 Paragraph Unit＋相鄰 Unit |
 | L3 | 全部修改 Units＋前後各一個 Boundary |
-| L4 | 上一個 Heading → 修改區 → 下一個 Heading＋至少一個後續 Unit |
+| L4 | 上一個 Heading → 修改區 → 下一個 Heading＋至少一個後續 Unit（即時讀回最低線；仍須符合 §07.1 L4／L5 Boundary Checklist 至少兩個後續 Units） |
 | L5 | 上一個安全 Anchor → 完整修改序列 → 下一章／Catalog＋至少兩個後續 Units |
 
 
@@ -97,3 +97,5 @@ L4／L5 強制保存；L1～L3 依 Task 需求保存。
 - 尚未驗證項目與 Stop Point。
 
 ***Decision Landmark｜任何 Verification／Integrity 失敗，立即進入 09；不得先修看看。***
+
+若文件已到實際末端且不存在下一 Heading 或足量後續 Units，讀到真實末端、列舉所有可用 Units 和尾段，明記缺少的結構及其原因；不能捏造 Heading 或藉此略過仍存在的保護範圍。

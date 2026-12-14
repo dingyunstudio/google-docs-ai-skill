@@ -61,7 +61,7 @@
 
 **核心原則：本機 DOCX Candidate 是「編輯與 QA 暫存面」，不是預設的原生 Google Docs 整份覆蓋傳輸格式。正式回寫仍以目前 Connector 對原生 Google Docs 明確支援的 native write 能力為準。**
 
-**目前 Connector 契約邊界：一般 Drive 檔案的 raw-byte update action 搭配 file\_uri 用於一般 Drive 檔案的 raw bytes replacement；原生 Google Docs／Sheets／Slides 的內容修改應使用各自的專用 batch-update action。file\_uri 也必須是 Connector／Runtime 產生的檔案參照，不得把一般本機絕對路徑字串直接當成已成立的 upload contract。過去某個 Runtime 曾成功，不代表目前環境可直接沿用。**
+**目前 Connector 契約邊界：一般 Drive 檔案的 `Google_Drive.update_file`（或當次等價 action）搭配 file\_uri 用於一般 Drive 檔案的 raw bytes replacement；原生 Google Docs／Sheets／Slides 的內容修改應使用各自的專用 batch-update action；Docs 歷史 action 為 `Google_Drive.batch_update_document`，以當次 schema 為準。file\_uri 也必須是 Connector／Runtime 產生的檔案參照，不得把一般本機絕對路徑字串直接當成已成立的 upload contract。過去某個 Runtime 曾成功，不代表目前環境可直接沿用。**
 
 **除非目前 Runtime 明確提供、實際驗證且使用者另外授權「保留原生 Google Docs 身分的整份原地替換能力」，否則不得把 update\_file＋DOCX bytes 當成 Mode C 的預設正式回寫方式。**
 
@@ -87,7 +87,7 @@
 
 **10\. Native Patch：以目前 Runtime 明確支援的原生 Google Docs batch-update action 對原 Document ID 進行受控修改；依 Structural Unit 拆分，優先使用精確文字／Anchor／Boundary 與 requiredRevisionId，不做整份盲目重建。**
 
-**11\. Immediate Readback：每個 Write Unit 後立即回讀，完成對應 Verification Level；任一 Unit 不符預期立即 Stop，不得繼續下一批。**
+**11\. Immediate Readback：每個 Write Unit 後立即回讀，完成對應 Verification Level；任一 Unit 不符預期不得繼續下一批；只有 §07.3 Localized Post-Write Correction 全部 Eligibility 成立才允許一次局部格式修正及立即讀回，否則 Stop。結構異常不適用。**
 
 **12\. Final Integrity：全部 Write 完成後，確認 Heading／Paragraph／Sequence／Boundary／Table／Link／Unexpected Deletion／Protected Scope。**
 
@@ -122,7 +122,7 @@
 ## 14｜每個 Write Task 的強制 Checklist  
 □ 已完成 CSV。
 
-□ 已依 Risk Level 完成 Backup Gate；L4／L5／Recovery Write 強制 BACKUP\_VERIFIED。
+□ 已依 Risk Level 完成 Backup Gate；每個 Work Package 第一次修改該正式文件，以及 L4／L5／Recovery Write 強制 BACKUP\_VERIFIED。兩者累加。
 
 □ 已判定 Write Risk Level。
 
